@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-space-dark text-white font-sans overflow-x-hidden;
+    background:
+      radial-gradient(ellipse at top, #1a0a2e 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, #0d1f3c 0%, transparent 40%),
+      radial-gradient(ellipse at bottom left, #1a0a2e 0%, transparent 40%),
+      #0a0a1a;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+/* Animated Stars */
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.stars::before,
+.stars::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow:
+    10vw 20vh 0 0 rgba(255, 255, 255, 0.8),
+    25vw 15vh 0 0 rgba(255, 255, 255, 0.6),
+    40vw 35vh 0 0 rgba(255, 255, 255, 0.9),
+    55vw 10vh 0 0 rgba(255, 255, 255, 0.5),
+    70vw 45vh 0 0 rgba(255, 255, 255, 0.7),
+    85vw 25vh 0 0 rgba(255, 255, 255, 0.6),
+    15vw 55vh 0 0 rgba(255, 255, 255, 0.8),
+    30vw 70vh 0 0 rgba(255, 255, 255, 0.5),
+    45vw 80vh 0 0 rgba(255, 255, 255, 0.9),
+    60vw 60vh 0 0 rgba(255, 255, 255, 0.6),
+    75vw 75vh 0 0 rgba(255, 255, 255, 0.7),
+    90vw 55vh 0 0 rgba(255, 255, 255, 0.5),
+    5vw 85vh 0 0 rgba(255, 255, 255, 0.8),
+    20vw 90vh 0 0 rgba(255, 255, 255, 0.6),
+    35vw 5vh 0 0 rgba(255, 255, 255, 0.9),
+    50vw 50vh 0 0 rgba(255, 255, 255, 0.7),
+    65vw 30vh 0 0 rgba(255, 255, 255, 0.5),
+    80vw 85vh 0 0 rgba(255, 255, 255, 0.8),
+    95vw 40vh 0 0 rgba(255, 255, 255, 0.6),
+    8vw 40vh 0 0 rgba(255, 255, 255, 0.7);
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.stars::after {
+  width: 1px;
+  height: 1px;
+  box-shadow:
+    12vw 30vh 0 0 rgba(0, 212, 255, 0.8),
+    28vw 22vh 0 0 rgba(255, 107, 157, 0.7),
+    42vw 55vh 0 0 rgba(0, 212, 255, 0.6),
+    58vw 18vh 0 0 rgba(255, 107, 157, 0.8),
+    72vw 65vh 0 0 rgba(0, 212, 255, 0.7),
+    88vw 38vh 0 0 rgba(168, 85, 247, 0.6),
+    18vw 72vh 0 0 rgba(0, 212, 255, 0.9),
+    33vw 88vh 0 0 rgba(255, 107, 157, 0.5),
+    48vw 12vh 0 0 rgba(168, 85, 247, 0.8),
+    63vw 78vh 0 0 rgba(0, 212, 255, 0.6);
+  animation: twinkle 3s ease-in-out infinite reverse;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Cosmic Glass Panel */
+.glass-panel {
+  @apply backdrop-blur-md rounded-xl shadow-lg;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  box-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 20px rgba(0, 212, 255, 0.03);
+}
+
+.glass-panel:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow:
+    0 4px 30px rgba(0, 212, 255, 0.1),
+    inset 0 0 30px rgba(0, 212, 255, 0.05);
+}
+
+/* Cosmic Input */
+.glass-input {
+  @apply rounded-lg px-4 py-3 outline-none transition-all w-full;
+  background: rgba(0, 212, 255, 0.05);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  color: white;
+}
+
+.glass-input::placeholder {
+  color: rgba(232, 244, 248, 0.4);
+}
+
+.glass-input:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+/* Cosmic Primary Button */
+.primary-btn {
+  @apply font-semibold py-3 px-6 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2;
+  background: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #ff6b9d 100%);
+  color: white;
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+}
+
+.primary-btn:hover {
+  box-shadow: 0 6px 30px rgba(0, 212, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Secondary Button */
+.secondary-btn {
+  @apply font-semibold py-3 px-6 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2;
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: #00d4ff;
+}
+
+.secondary-btn:hover {
+  background: rgba(0, 212, 255, 0.2);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+/* Cosmic Glow Text */
+.cosmic-text {
+  background: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #ff6b9d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Fade In Animation */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
